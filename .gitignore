@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+config.local.json
+runtime/
+.env
+*.log
+.coverage
+test-results/
