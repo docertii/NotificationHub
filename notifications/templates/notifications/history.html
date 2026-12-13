@@ -1,0 +1,8 @@
+{% extends 'notifications/base.html' %}
+{% block title %}Журнал отправок{% endblock %}
+{% block content %}<p class="eyebrow">ИСТОРИЯ ОПЕРАЦИЙ</p><h1>Журнал отправок</h1><p class="lead">Последние 100 попыток. Время — Екатеринбург (UTC+5). Полная история хранится в файле JSONL.</p>
+{% if warning %}<div class="notice error">{{ warning }}</div>{% endif %}
+<section class="card table-card">{% if rows %}<div class="table-scroll"><table><thead><tr><th>Дата и время</th><th>Канал / получатель</th><th>Результат</th><th>Подробности</th></tr></thead><tbody>
+{% for row in rows %}<tr><td class="time">{{ row.display_time }}<small>ID {{ row.id|slice:':8' }}</small></td><td><strong>{{ row.channel_label }}</strong><br>{{ row.recipient }}{% if row.attachment %}<small>Файл: {{ row.attachment }}</small>{% endif %}</td><td><span class="badge {{ row.status }}">{{ row.label }}</span></td><td>{{ row.detail }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><h2>Отправок пока нет</h2><p>Создайте первое уведомление — здесь появится результат попытки.</p><a href="{% url 'compose' %}">Создать уведомление →</a></div>{% endif %}</section>
+<p class="muted">«Нет окончательного результата» означает, что попытка началась, но итог не записан. Перед повтором проверьте получателя.</p>{% endblock %}

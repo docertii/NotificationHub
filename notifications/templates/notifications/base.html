@@ -1,0 +1,13 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Уведомления{% endblock %} — NotificationHub</title>
+<link rel="stylesheet" href="{% static 'notifications/style.css' %}"></head>
+<body>
+<header><div class="nav"><a class="brand" href="{% url 'compose' %}"><span class="brand-icon">↗</span> NotificationHub</a>
+<nav aria-label="Главное меню"><a href="{% url 'compose' %}">Новое уведомление</a><a href="{% url 'history' %}">Журнал</a><a href="{% url 'setup' %}">Настройка</a></nav></div></header>
+<main>{% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>Учебное приложение · Докаев Егор Сергеевич · НМТ-343901</footer>
+{% block scripts %}{% endblock %}
+</body></html>

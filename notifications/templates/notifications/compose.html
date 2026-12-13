@@ -1,0 +1,17 @@
+{% extends 'notifications/base.html' %}{% load static %}
+{% block content %}
+<p class="eyebrow">EMAIL И TELEGRAM</p><h1>Новое уведомление</h1><p class="lead">Выберите получателя, напишите сообщение и при необходимости добавьте файл.</p>
+<div class="layout"><section class="card">
+<form method="post" enctype="multipart/form-data" id="notification-form">{% csrf_token %}
+{% if form.non_field_errors %}<div class="notice error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<div class="field"><label for="id_channel">Канал отправки</label>{{ form.channel }}{{ form.channel.errors }}</div>
+<div class="field"><label for="id_recipient" id="recipient-label">Адрес электронной почты</label>{{ form.recipient }}{{ form.recipient.errors }}<small id="recipient-help">Один адрес, например student@example.com.</small></div>
+<div class="field" id="subject-field"><label for="id_subject">Тема письма</label>{{ form.subject }}{{ form.subject.errors }}</div>
+<div class="field"><label for="id_body">Текст сообщения</label>{{ form.body }}{{ form.body.errors }}<small id="body-help">Обычный текст, до 10 000 символов.</small></div>
+<div class="field upload"><label for="id_attachment">Вложение <span class="muted">необязательно</span></label>{{ form.attachment }}{{ form.attachment.errors }}<small>Один файл размером до 10 МБ. После ошибки файл нужно выбрать повторно.</small></div>
+<button type="submit" id="send-button">Отправить уведомление <span aria-hidden="true">↗</span></button><span id="sending" class="muted" role="status"></span>
+</form></section>
+<aside><section class="card"><h2>Подключения</h2>{% for item in statuses %}<div class="connection"><strong>{{ item.title }}</strong><span class="badge {% if item.ready %}ready{% else %}pending{% endif %}">{% if item.ready %}Настроено{% else %}Нужна настройка{% endif %}</span><p>{{ item.detail }}</p></div>{% endfor %}<a href="{% url 'setup' %}">Как подключить сервисы →</a><small>Наличие настроек не подтверждает доступность сервиса.</small></section>
+<section class="card note"><h2>Что будет после отправки</h2><p>Результат появится на экране и сохранится в журнале. Ошибки подключения тоже записываются.</p><p>Принятие письма SMTP-сервером не гарантирует доставку во входящие.</p><a href="{% url 'history' %}">Открыть журнал →</a></section></aside></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'notifications/form.js' %}"></script>{% endblock %}
