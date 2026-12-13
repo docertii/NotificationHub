@@ -122,3 +122,7 @@ SMTP-проверки используют локальный почтовый b
 - [Django: отправка почты](https://docs.djangoproject.com/en/5.2/topics/email/)
 - [Telegram Bot API](https://core.telegram.org/bots/api)
 - [BotFather](https://core.telegram.org/bots/features#botfather)
+
+## Отчёт
+
+[Скачать отчёт Word](docs/Report.docx) — постановка задачи, архитектура, объяснение кода, настройка, проверки и коммиты.
