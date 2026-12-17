@@ -14,6 +14,13 @@ function updateFields() {
 channel.addEventListener('change', updateFields);
 attachment.addEventListener('change', updateFields);
 updateFields();
+window.addEventListener('pageshow', () => {
+  // The browser may restore the selected channel after the script first runs.
+  requestAnimationFrame(() => requestAnimationFrame(updateFields));
+  document.querySelector('#send-button').disabled = false;
+  document.querySelector('#sending').textContent = '';
+});
+window.addEventListener('popstate', () => setTimeout(updateFields, 0));
 document.querySelector('#notification-form').addEventListener('submit', () => {
   document.querySelector('#send-button').disabled = true;
   document.querySelector('#sending').textContent = ' Отправка… дождитесь ответа.';

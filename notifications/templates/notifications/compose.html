@@ -14,4 +14,4 @@
 <aside><section class="card"><h2>Подключения</h2>{% for item in statuses %}<div class="connection"><strong>{{ item.title }}</strong><span class="badge {% if item.ready %}ready{% else %}pending{% endif %}">{% if item.ready %}Настроено{% else %}Нужна настройка{% endif %}</span><p>{{ item.detail }}</p></div>{% endfor %}<a href="{% url 'setup' %}">Как подключить сервисы →</a><small>Наличие настроек не подтверждает доступность сервиса.</small></section>
 <section class="card note"><h2>Что будет после отправки</h2><p>Результат появится на экране и сохранится в журнале. Ошибки подключения тоже записываются.</p><p>Принятие письма SMTP-сервером не гарантирует доставку во входящие.</p><a href="{% url 'history' %}">Открыть журнал →</a></section></aside></div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'notifications/form.js' %}"></script>{% endblock %}
+{% block scripts %}<script src="{% static 'notifications/form.js' %}?v=2"></script>{% endblock %}
